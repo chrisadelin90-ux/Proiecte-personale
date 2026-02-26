@@ -846,4 +846,14 @@
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
       }
-  
+    });
+
+    // Contact button
+    document.getElementById('contactBtn').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('modalContact').classList.add('open');
+    });
+    </script>
+
+</body>
+</html>
