@@ -642,7 +642,7 @@
     <div class="modal-box wide">
       <button class="modal-close" data-close="modalGal1">✕</button>
       <p class="modal-label">// Galerie Proiect</p>
-      <p class="gallery-title">Control temperatura</p>
+      <p class="gallery-title">Control temperatura </p>
       <div class="gallery-grid" id="gal1">
         <img src="main.png" alt="..."height = "200">  
         <img src="tank.png" alt="..."height = "200">
@@ -657,7 +657,7 @@
     <div class="modal-box wide">
       <button class="modal-close" data-close="modalGal2">✕</button>
       <p class="modal-label">// Galerie Proiect</p>
-      <p class="gallery-title">Sistem Monitorizare Distribuit</p>
+      <p class="gallery-title">Sistem Monitorizare Distribuit </p>
       <div class="gallery-grid" id="gal2">
         <img src="linie1.png" alt="..."height = "200">
         <img src="linie2.png" alt="..."height = "200">
@@ -670,7 +670,7 @@
     <div class="modal-box wide">
       <button class="modal-close" data-close="modalGal3">✕</button>
       <p class="modal-label">// Galerie Proiect</p>
-      <p class="gallery-title">Sistem Monitorizare Distribuit</p>
+      <p class="gallery-title">Sistem Monitorizare Distribuit </p>
       <div class="gallery-grid" id="gal3">
         <img src="tankak.png" alt="..."height = "200">
         <img src="tankakac.png" alt="..."height = "200">
@@ -685,7 +685,7 @@
     <div class="modal-box wide">
       <button class="modal-close" data-close="modalGal4">✕</button>
       <p class="modal-label">// Galerie Proiect</p>
-      <p class="gallery-title">Statii de spalare CIP</p>
+      <p class="gallery-title">Statii de spalare CIP </p>
       <div class="gallery-grid" id="gal4">
         <img src="maincip.png" alt="..."height = "200">
         <img src="progr1.png" alt="..."height = "200">
@@ -724,13 +724,32 @@
   </div>
 
   <!-- ─── MODAL: GALERIE PROIECT 7 ─── -->
-  <div id="modalGal4" class="modal-overlay">
+  <div id="modalGal7" class="modal-overlay">
     <div class="modal-box wide">
-      <button class="modal-close" data-close="modalGal4">✕</button>
+      <button class="modal-close" data-close="modalGal7">✕</button>
       <p class="modal-label">// Galerie Proiect</p>
-      <p class="gallery-title">Automatizare Management Proiecte</p>
-      <div class="gallery-grid" id="gal4">
+      <p class="gallery-title">Automatizare Management Proiecte </p>
+      <div class="gallery-grid" id="gal7">
         <img src="analiza.png" alt="..."height = "200">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 8 ─── -->
+  <div id="modalGal8" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal8">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Limbaje de programare </p>
+      <div class="gallery-grid" id="gal8">
+        <img src="scl.png" alt="..."height = "200">
+        <img src="scl2.png" alt="..."height = "200">
+        <img src="stl.png" alt="..."height = "200">
+        <img src="fbd.png" alt="..."height = "200">
+        <img src="oop.png" alt="..."height = "200">
+        <img src="pid.png" alt="..."height = "200">
+        <img src="gxworks.png" alt="..."height = "200">
+        <img src="weintek.png" alt="..."height = "200">
       </div>
     </div>
   </div>
@@ -881,11 +900,12 @@
       <div class="project-card">
         <div class="card-corner"></div>
         <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <span class="card-tag tag-hmi">HMI Weintek</span>
         <h3 class="card-title">Proces de mixare si pastrare solutii </h3>
         <p class="card-desc">
           Control proces de mixare solutii.Mentinere nivel apa constant intr-un bazin tampon de unde se alimenteaza
-        un rezervor pentru a fii incalzita si folosita in proces.Dupa mixare conform unei retete
-        produsul este transferat intr-un rezervor de pastrare specificat in reteta.
+        un rezervor pentru a fii incalzita si folosita in proces.Folosire functie PID pentru mentinere temperatura apa constant.
+        Dupa mixare conform unei retete produsul este transferat intr-un rezervor de pastrare specificat in reteta.
         </p>
         <div class="card-meta">
           <span class="meta-pill">ET200SP</span>
@@ -903,10 +923,13 @@
       <div class="project-card">
         <div class="card-corner"></div>
         <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <span class="card-tag tag-plc">VFD Sinamics V20</span>
+        <span class="card-tag tag-hmi">HMI Weintek</span>
+        <span class="card-tag tag-python">HMI Mitsubishi</span>
         <h3 class="card-title">Grupuri de pompare </h3>
         <p class="card-desc">
           Grupuri de pompare cu mentinere presiune constanta a apei in functie de necesitatile
-        clientului.Rotire automata a pompelor.Pornire secventiala si in functie de necesitate.
+        clientului.Folosire functie PID pentru control constant presiune.Rotire automata a pompelor.Pornire secventiala si in functie de necesitate.
         Mentinere temperatura in rezervoare de apa buffer folosind doua chillere conectate la proces.
         </p>
         <div class="card-meta">
@@ -936,8 +959,30 @@
           <span class="meta-pill">PDF reports</span>
         </div>
         <div class="card-footer">
-          <span class="card-status"><span class="status-dot"></span>Complet</span>
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
           <button class="card-link" data-open="modalGal7">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <span class="card-tag tag-plc">TIA Portal</span>
+        <span class="card-tag tag-hmi">Codesys OOP</span>
+        <span class="card-tag tag-plc">EasyBuilder</span>
+        <span class="card-tag tag-hmi">GXWorks3/GTDesigner</span>
+        <h3 class="card-title">Limbaje de programare</h3>
+        <p class="card-desc">
+          Ladder, SCL, Graph, STL, FBD
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">Python</span>
+          <span class="meta-pill">openpyxl</span>
+          <span class="meta-pill">PDF reports</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
+          <button class="card-link" data-open="modalGal8">Detalii →</button>
         </div>
       </div>
 
