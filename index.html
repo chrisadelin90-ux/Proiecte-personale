@@ -670,11 +670,68 @@
     <div class="modal-box wide">
       <button class="modal-close" data-close="modalGal3">✕</button>
       <p class="modal-label">// Galerie Proiect</p>
-      <p class="gallery-title">Automatizare Management Proiecte</p>
-      <p class="gallery-subtitle">Adaugă imagini în folderul <code style="color:var(--accent3)">img/project3/</code></p>
+      <p class="gallery-title">Sistem Monitorizare Distribuit</p>
       <div class="gallery-grid" id="gal3">
-        <!-- Adaugă taguri <img> aici, ex: <img src="img/project3/foto1.jpg" alt="..."> -->
-        <div class="gallery-placeholder">// Nicio imagine adăugată încă.<br>Adaugă fișiere în img/project3/</div>
+        <img src="tankak.png" alt="..."height = "200">
+        <img src="tankakac.png" alt="..."height = "200">
+        <img src="mainak.png" alt="..."height = "200">
+        <img src="reteta.png" alt="..."height = "200">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 4 ─── -->
+  <div id="modalGal4" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal4">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Statii de spalare CIP</p>
+      <div class="gallery-grid" id="gal4">
+        <img src="maincip.png" alt="..."height = "200">
+        <img src="progr1.png" alt="..."height = "200">
+        <img src="progr2.png" alt="..."height = "200">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 5 ─── -->
+  <div id="modalGal5" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal5">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Proces pentru mixare si pastrare solutii </p>
+      <div class="gallery-grid" id="gal5">
+        <img src="mainmix.png" alt="..."height = "200">
+        <img src="retetemix.png" alt="..."height = "200">
+        <img src="traseemix.png" alt="..."height = "200">
+        <img src="pompeapa.png" alt="..."height = "200">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 6 ─── -->
+  <div id="modalGal6" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal6">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Grupuri de pompare </p>
+      <div class="gallery-grid" id="gal6">
+        <img src="gpmishako.png" alt="..."height = "200">
+        <img src="gpkv.png" alt="..."height = "200">
+        <img src="pompekv.png" alt="..."height = "200">
+        <img src="pompeapa.png" alt="..."height = "200">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 7 ─── -->
+  <div id="modalGal4" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal4">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Automatizare Management Proiecte</p>
+      <div class="gallery-grid" id="gal4">
+        <img src="analiza.png" alt="..."height = "200">
       </div>
     </div>
   </div>
@@ -787,6 +844,86 @@
       <!-- CARD 3 -->
       <div class="project-card">
         <div class="card-corner"></div>
+        <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <h3 class="card-title">Proces de prelucrare vin spumant </h3>
+        <p class="card-desc">
+          Control proces de fermentare sub conditii de presiune.Incarcare, mixare, fermentare 
+        si descarcarea produsului folosind presiunea.
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">ET200SP</span>
+          <span class="meta-pill">TP1200 Comfort</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
+          <button class="card-link" data-open="modalGal3">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <h3 class="card-title">Statii de spalare CIP </h3>
+        <p class="card-desc">
+          Proces de incalzire, dozare solutie de spalare, spalare conform unor retete.
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">ET200SP</span>
+          <span class="meta-pill">TP1200 Comfort</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
+          <button class="card-link" data-open="modalGal4">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <h3 class="card-title">Proces de mixare si pastrare solutii </h3>
+        <p class="card-desc">
+          Control proces de mixare solutii.Mentinere nivel apa constant intr-un bazin tampon de unde se alimenteaza
+        un rezervor pentru a fii incalzita si folosita in proces.Dupa mixare conform unei retete
+        produsul este transferat intr-un rezervor de pastrare specificat in reteta.
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">ET200SP</span>
+          <span class="meta-pill">S7-1200</span>
+          <span class="meta-pill">TP1200 Comfort</span>
+          <span class="meta-pill">Weintek</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
+          <button class="card-link" data-open="modalGal5">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <h3 class="card-title">Grupuri de pompare </h3>
+        <p class="card-desc">
+          Grupuri de pompare cu mentinere presiune constanta a apei in functie de necesitatile
+        clientului.Rotire automata a pompelor.Pornire secventiala si in functie de necesitate.
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">S7-1200</span>
+          <span class="meta-pill">TP700 Comfort</span>
+          <span class="meta-pill">Weintekt</span>
+          <span class="meta-pill">Mitsubishi</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
+          <button class="card-link" data-open="modalGal6">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
         <span class="card-tag tag-python">Python</span>
         <h3 class="card-title">Automatizare Management Proiecte</h3>
         <p class="card-desc">
@@ -800,7 +937,7 @@
         </div>
         <div class="card-footer">
           <span class="card-status"><span class="status-dot"></span>Complet</span>
-          <button class="card-link" data-open="modalGal3">Detalii →</button>
+          <button class="card-link" data-open="modalGal7">Detalii →</button>
         </div>
       </div>
 
