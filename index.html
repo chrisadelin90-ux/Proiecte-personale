@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chris | PLC & Automation Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #111318;
+      --border: #1e2230;
+      --accent1: #00e5ff;
+      --accent2: #ff6b35;
+      --accent3: #a8ff3e;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,12,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent1);
+      letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent2); }
+
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    nav ul a:hover { color: var(--accent1); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-title .line2 {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(0,229,255,0.5);
+    }
+    .hero-title .accent { color: var(--accent1); }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.65s forwards;
+    }
+
+    .btn-primary {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      background: var(--accent1);
+      color: var(--bg);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,229,255,0.3);
+    }
+
+    .hero-decor {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      opacity: 0.15;
+      animation: rotateSvg 40s linear infinite;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+
+    .stat-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent2);
+      letter-spacing: 0.15em;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* ─── CARDS ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .project-card:hover { border-color: var(--accent1); transform: translateY(-4px); }
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .card-corner {
+      position: absolute;
+      top: -1px; right: -1px;
+      width: 28px; height: 28px;
+      background: var(--accent1);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover .card-corner { opacity: 1; }
+
+    .card-tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag-plc  { color: var(--accent1); border-color: rgba(0,229,255,0.3); }
+    .tag-python { color: var(--accent3); border-color: rgba(168,255,62,0.3); }
+    .tag-hmi  { color: var(--accent2); border-color: rgba(255,107,53,0.3); }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      padding: 0.25rem 0.6rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent3);
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      background: var(--accent3);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .card-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent1);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .card-link:hover { color: var(--accent2); }
+
+    .project-card.add-card {
+      border-style: dashed;
+      border-color: rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 260px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+    .project-card.add-card:hover { border-color: var(--accent2); transform: none; }
+    .add-icon {
+      font-size: 2.5rem;
+      color: var(--border);
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+    .project-card.add-card:hover .add-icon { color: var(--accent2); }
+
+    /* ─── MODALS ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--accent1);
+      padding: 2.5rem;
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0,229,255,0.15);
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+
+    .modal-box.wide {
+      max-width: 700px;
+      border-color: var(--accent2);
+      box-shadow: 0 0 60px rgba(255,107,53,0.12);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: none; border: none;
+      color: var(--muted); font-size: 1.2rem;
+      cursor: pointer; line-height: 1;
+      font-family: 'Space Mono', monospace;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--accent1); }
+
+    .modal-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--accent3);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Contact rows */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-row:last-child { margin-bottom: 0; }
+    .contact-row:hover { border-color: var(--accent1); background: rgba(0,229,255,0.04); }
+
+    .contact-icon { font-size: 1.3rem; }
+    .contact-sublabel {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .contact-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--accent1);
+    }
+    .contact-value.email { color: var(--accent2); font-size: 0.82rem; }
+
+    /* Photo gallery */
+    .gallery-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .gallery-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: zoom-in;
+    }
+    .gallery-grid img:hover { border-color: var(--accent2); transform: scale(1.02); }
+
+    .gallery-placeholder {
+      grid-column: 1 / -1;
+      padding: 2rem;
+      text-align: center;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .footer-left span { color: var(--accent1); }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent1); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes rotateSvg {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.5rem; }
+      #hero, section, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .hero-decor { display: none; }
+      .hero-stats { left: 1.5rem; gap: 1.5rem; bottom: 2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">CH<span>.</span>DEV</a>
+    <ul>
+      <li><a href="#projects">Proiecte</a></li>
+      <li><a id="contactBtn">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── MODAL: CONTACT ─── -->
+  <div id="modalContact" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" data-close="modalContact">✕</button>
+      <p class="modal-label">// Contact</p>
+
+      <div class="contact-row">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-sublabel">Telefon</div>
+          <div class="contact-value">+40725 156 607</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-sublabel">Email</div>
+          <div class="contact-value email">cristinyisztor@icloud.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 1 ─── -->
+  <div id="modalGal1" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal1">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Control temperatura</p>
+      <div class="gallery-grid" id="gal1">
+        <img src="main.png" alt="..."height = "200">  
+        <img src="tank.png" alt="..."height = "200">
+        <img src="chiller.png" alt="..."height = "200">
+        <img src="grafice.png" alt="..."height = "200">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 2 ─── -->
+  <div id="modalGal2" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal2">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Sistem Monitorizare Distribuit</p>
+      <div class="gallery-grid" id="gal2">
+        <img src="linie1.png" alt="..."height = "200">
+        <img src="linie2.png" alt="..."height = "200">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: GALERIE PROIECT 3 ─── -->
+  <div id="modalGal3" class="modal-overlay">
+    <div class="modal-box wide">
+      <button class="modal-close" data-close="modalGal3">✕</button>
+      <p class="modal-label">// Galerie Proiect</p>
+      <p class="gallery-title">Automatizare Management Proiecte</p>
+      <p class="gallery-subtitle">Adaugă imagini în folderul <code style="color:var(--accent3)">img/project3/</code></p>
+      <div class="gallery-grid" id="gal3">
+        <!-- Adaugă taguri <img> aici, ex: <img src="img/project3/foto1.jpg" alt="..."> -->
+        <div class="gallery-placeholder">// Nicio imagine adăugată încă.<br>Adaugă fișiere în img/project3/</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <svg class="hero-decor" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="180" stroke="#00e5ff" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="140" stroke="#ff6b35" stroke-width="0.5" stroke-dasharray="8 4"/>
+      <circle cx="200" cy="200" r="100" stroke="#a8ff3e" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="60" stroke="#00e5ff" stroke-width="0.5" stroke-dasharray="3 6"/>
+      <line x1="20" y1="200" x2="380" y2="200" stroke="#00e5ff" stroke-width="0.5"/>
+      <line x1="200" y1="20" x2="200" y2="380" stroke="#00e5ff" stroke-width="0.5"/>
+      <line x1="73" y1="73" x2="327" y2="327" stroke="#ff6b35" stroke-width="0.5"/>
+      <line x1="327" y1="73" x2="73" y2="327" stroke="#ff6b35" stroke-width="0.5"/>
+      <rect x="185" y="185" width="30" height="30" stroke="#a8ff3e" stroke-width="1" fill="rgba(168,255,62,0.05)"/>
+      <circle cx="200" cy="60" r="4" fill="#00e5ff"/>
+      <circle cx="200" cy="340" r="4" fill="#00e5ff"/>
+      <circle cx="60" cy="200" r="4" fill="#ff6b35"/>
+      <circle cx="340" cy="200" r="4" fill="#ff6b35"/>
+      <circle cx="107" cy="107" r="4" fill="#a8ff3e"/>
+      <circle cx="293" cy="293" r="4" fill="#a8ff3e"/>
+      <circle cx="293" cy="107" r="4" fill="#a8ff3e"/>
+      <circle cx="107" cy="293" r="4" fill="#a8ff3e"/>
+    </svg>
+
+    <p class="hero-tag">// PLC Software Developer</p>
+    <h1 class="hero-title">
+      Sisteme<br>
+      <span class="line2">Industrial</span><br>
+      <span class="accent">Automation</span>
+    </h1>
+    <p class="hero-sub">
+      Proiecte de automatizare industrială — Siemens S7-1200, ET200SP,
+      Sinamics V20, Schneider M221, IFM CR1204,CR1142, Weintek.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">Vezi Proiecte</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Ani experiență</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">S7/ET200SP</div>
+        <div class="stat-label">Siemens PLC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">SCL/GRAPH/LADDER</div>
+        <div class="stat-label">Programare</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-num">01 //</span>
+      <h2 class="section-title">Proiecte</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- CARD 1 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <h3 class="card-title">Proces de control al temperaturii produsului</h3>
+        <p class="card-desc">
+          Proces de mentinere a temperaturii produsului in rezervor fie proces de incalzire fie de racire,prin masurarea temperaturii folosind un traductor de temperatura si o valva electrica.
+          Monitorizare nivel produs.Grafic de monitorizare a temperaturii si a umplerii si golirii produsului din rezervor.Grup pompare pentru
+          recircularea agentului termic.Comunicatie RS485 pentru control de pe HMI al echipamentului de racire/incalzire a agentului termic.
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">S7-1200</span>
+          <span class="meta-pill">ET200SP</span>
+          <span class="meta-pill">TP1200 Comfort</span>
+          <span class="meta-pill">KTP400 Basic</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
+          <button class="card-link" data-open="modalGal1">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <span class="card-tag tag-plc">PLC/HMI Siemens</span>
+        <h3 class="card-title">Linii procesare struguri </h3>
+        <p class="card-desc">
+          Linii pentru preluare struguri desciorchinare,zdrobire, pompare prin schimbatoare de caldura 
+          pentru racire si transfer catre presare sau rezervoare de fermentare.
+          Eliminare resturi de ciorchini.
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">S7-1200</span>
+          <span class="meta-pill">Sinamics v20</span>
+          <span class="meta-pill">TP1500 Comfort</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Activ</span>
+          <button class="card-link" data-open="modalGal2">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="project-card">
+        <div class="card-corner"></div>
+        <span class="card-tag tag-python">Python</span>
+        <h3 class="card-title">Automatizare Management Proiecte</h3>
+        <p class="card-desc">
+          Sistem Python pentru planificarea resurselor echipei, tracking deadline-uri,
+          rapoarte automate PDF și integrare Excel pentru tablouri electrice.
+        </p>
+        <div class="card-meta">
+          <span class="meta-pill">Python</span>
+          <span class="meta-pill">openpyxl</span>
+          <span class="meta-pill">PDF reports</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-status"><span class="status-dot"></span>Complet</span>
+          <button class="card-link" data-open="modalGal3">Detalii →</button>
+        </div>
+      </div>
+
+      <!-- ADD CARD -->
+      <div class="project-card add-card">
+        <div class="add-icon">+</div>
+        <p style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;">Adaugă proiect</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">&copy; 2025 <span>Chris</span> — PLC Software Developer</div>
+ 
+  </footer>
+
+  <script>
+    // Open modal
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.open).classList.add('open');
+      });
+    });
+
+    // Close modal via X button
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.close).classList.remove('open');
+      });
+    });
+
+    // Close modal via click outside
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', e => {
+        if (e.target === overlay) overlay.classList.remove('open');
+      });
+    });
+
+    // Close modal via Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    // Contact button
+    document.getElementById('contactBtn').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('modalContact').classList.add('open');
+    });
+  </script>
+
+</body>
+</html>
